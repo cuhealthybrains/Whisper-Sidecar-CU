@@ -35,7 +35,7 @@ add_arg("eval_steps", type=int, default=2000, help="eval every this many steps")
 add_arg("save_steps", type=int, default=2000, help="save checkpoint every x steps")
 add_arg("learning_rate", type=float, default=2e-4, help="learning rate")
 add_arg("lr_scheduler_type", type=str, default="linear", help="learning rate scheduler")
-add_arg("eval_delay", type=int, default=5, help="eval after x epoches")
+add_arg("eval_delay", type=int, default=0, help="eval after x epoches")
 add_arg("gradient_accumulation_steps", type=int, default=1, help="gradient accumulation")
 add_arg("per_device_train_batch_size", type=int, default=4, help="training batch size")
 add_arg("per_device_eval_batch_size", type=int, default=16, help="eval batch size")
@@ -111,7 +111,6 @@ dev_dataset = CustomDataset(data_list_path=args.dev_data,
                              min_duration=args.min_audio_len,
                              max_duration=args.max_audio_len,
                              num_spks=args.num_spks,
-                             is_eval_dataset=True
                              )
 
 device_map = "auto"
