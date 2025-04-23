@@ -150,6 +150,7 @@ elif args.use_lora:
     else:
         peft_config = LoraConfig(r=32, lora_alpha=64, target_modules=target_modules,
                                     lora_dropout=0.05, bias="none", modules_to_save=modules_to_save)
+    model = get_peft_model(model, peft_config)
 else:
     # init model parameters
     for name, params in model.named_parameters():
